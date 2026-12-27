@@ -1,7 +1,7 @@
 """Assemble corrected SVG traffic and the user-selected public soundtrack."""
 from pathlib import Path
 import hashlib, json, subprocess
-R=Path('/data/xinyao/release/DriveTTO'); S=R/'.method-svg-traffic-20261031-v1'
+R=Path(__file__).resolve().parents[1]; S=R/'.method-svg-traffic-20261031-v1'
 P=R/'.method-planners-20261031-v2'
 OLD=R/'docs/assets/videos/drivetto-introduction-svg-20261031.mp4'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()

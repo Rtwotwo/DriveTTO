@@ -1,0 +1,168 @@
+_target_: navsim.agents.drivetto_navhard_epdms.agent.DriveTTONavhardEPDMSAgent
+_recursive_: false
+anchor:
+  checkpoint: ${oc.env:DRIVETTO_DRIVOR_V2}
+  backbone_checkpoint: ${oc.env:DRIVETTO_BACKBONE}
+  seed: 2
+  variant: raw_partial
+  cem:
+    use_cem: true
+    cem_seed_topk: 64
+    cem_num_samples: 64
+    cem_num_iterations: 5
+    cem_num_elites: 8
+    cem_dt: 0.5
+    cem_alpha: 1.0
+    cem_init_std_scale: 0.5
+    cem_std_floor_a: 0.1
+    cem_std_floor_omega: 0.025
+    cem_anchor_weight: 0.5
+    cem_comfort_weight: 0.05
+  endpoint:
+    iterations: 5
+    samples: 64
+    elites: 8
+    dt: 0.5
+    knots: 4
+    shooting_iterations: 6
+    shooting_ridge: 0.02
+    finite_difference: 0.01
+    max_step: 1.0
+    coefficient_limit: 3.0
+    initial_std_scale: 0.5
+    initial_goal_floor:
+    - 1.0
+    - 0.5
+    - 0.5
+    - 0.05
+    goal_std_floor:
+    - 0.25
+    - 0.15
+    - 0.2
+    - 0.02
+    control_scale_floor:
+    - 0.1
+    - 0.025
+    singleton_chunk: 128
+auxiliary:
+  chainflow_checkpoint: ${oc.env:DRIVETTO_CHAINFLOW_CKPT}
+  backbone_checkpoint: ${oc.env:DRIVETTO_BACKBONE}
+  vlm_checkpoint: ${oc.env:DRIVETTO_VLM}
+  endpoint:
+    enabled: true
+    strategy: goal_particle_selective
+    trajectory_dt: 0.5
+    history_dt: 0.5
+    comfort_weight: 0.05
+    seed: 2
+    trajectory_key: trajectory
+    proposals_key: proposals
+    ego_status_key: ego_status
+    scorer_module_path: null
+    preflight_check: true
+    allow_postprocessor_bypass: false
+    on_error: raise
+    log_every_n_batches: 0
+    replacement_chunk_size: 8
+    support_neighbors: 8
+    support_max_ade: 3.0
+    support_max_heading: 0.35
+    endpoint_rounds: 2
+    endpoint_modes: 4
+    endpoint_samples_per_mode: 2
+    endpoint_pool_size: 64
+    endpoint_shortlist: 8
+    endpoint_shrink: 0.5
+    endpoint_temperature: 0.05
+    endpoint_bandwidth_floor: 0.25
+    endpoint_local_max_xy: 3.0
+    endpoint_mode_speed_tolerance: 3.0
+    endpoint_max_speed: 40.0
+    endpoint_max_accel: 8.0
+    endpoint_max_jerk: 20.0
+    endpoint_max_yaw_rate: 1.0
+    endpoint_max_lateral_accel: 8.0
+    endpoint_heading_tolerance: 0.35
+    endpoint_score_margin: 0.002
+    endpoint_safety_tolerance: 0.0001
+    endpoint_require_argmax: true
+    path_variants_per_goal: 2
+    path_projection_steps: 3
+    path_projection_shrink: 0.5
+    path_disagreement_weight: 0.1
+    path_infeasible_penalty: 0.002
+    path_consensus_weight: 0.002
+    path_dynamics_weight: 0.001
+    path_adaptive_shrink: true
+    path_region_margin: 0.001
+    path_min_radius: 0.1
+    path_radius_cap: 1.0
+    path_min_variant_ade: 0.01
+    path_max_yaw_accel: 2.5
+    generator_module_path: null
+    goal_particle_rounds: 2
+    goal_particle_goals_per_round: 4
+    goal_particle_pool_size: 128
+    goal_particle_shortlist: 3
+    goal_particle_neighbors: 8
+    goal_particle_temperature: 0.05
+    goal_particle_elite_fraction: 0.25
+    goal_particle_jitter_scale: 0.35
+    goal_particle_region_shrink: 0.5
+    goal_particle_min_xy_bandwidth: 0.1
+    goal_particle_max_xy_shift: 1.0
+    goal_particle_heading_scale: 0.35
+    goal_particle_speed_scale: 3.0
+    goal_particle_min_separation: 0.1
+    goal_particle_reach_weight: 0.002
+    goal_particle_shadow_weight: 0.002
+    goal_particle_dynamics_weight: 0.001
+    goal_particle_shadow_max_ade: 3.0
+    goal_particle_shadow_max_endpoint: 6.0
+    goal_particle_shadow_max_heading: 0.7
+    goal_particle_shadow_max_speed: 6.0
+    goal_particle_rediffusion: true
+    goal_particle_rediffusion_topk: 1
+    goal_particle_rediffusion_endpoint_tolerance: 1.5
+    goal_particle_rediffusion_preflight: true
+    goal_particle_robust_contexts: 2
+    goal_particle_robust_min_fraction: 0.6666666667
+    goal_particle_score_margin: 0.002
+    goal_particle_safety_tolerance: 0.0001
+    goal_particle_safety_keys:
+    - no_at_fault_collisions
+    - drivable_area_compliance
+    - time_to_collision_within_bound
+    - driving_direction_compliance
+    goal_particle_selective_direct_topk: 2
+    goal_particle_selective_include_corrected: true
+    goal_particle_selective_corrected_rescue_only: false
+    goal_particle_selective_dual_gate: false
+    goal_particle_selective_progress_key: ego_progress
+    goal_particle_selective_rescue_keys:
+    - no_at_fault_collisions
+    - drivable_area_compliance
+    - time_to_collision_within_bound
+    goal_particle_selective_rescue_margin: 0.0
+    goal_particle_selective_progress_tolerance: 0.0001
+    goal_particle_selective_forward_tolerance: 0.1
+    goal_particle_selective_path_length_tolerance: 0.2
+    diagnostics_dir: ''
+guard:
+  margin: 0.001
+  max_xy: 0.8
+  max_yaw: 0.06
+device: cuda:0
+variant: fixed_xy
+cached_only: false
+terminal:
+  centers: 16
+  control_scale:
+  - 0.2
+  - 0.015
+  projection_iterations: 6
+  finite_difference: 0.001
+  projection_ridge: 1.0e-06
+  projection_tolerance: 1.0e-05
+  probe_radius: 0.15
+  region_quantile: 0.25

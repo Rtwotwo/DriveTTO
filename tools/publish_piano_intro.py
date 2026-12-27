@@ -9,7 +9,7 @@ import shutil
 import subprocess
 from urllib.parse import quote
 
-ROOT = Path('/data/xinyao/release/DriveTTO')
+ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / '.site-staging-20261030-piano-v1'
 OLD_SRC = 'assets/videos/drivetto-introduction-five-minute-20261030.mp4'
 NEW_SRC = 'assets/videos/drivetto-introduction-piano-20261030.mp4'
@@ -98,6 +98,8 @@ def main():
     assert intro['source_results_sha256'] == old_intro['source_results_sha256']
 
     gallery = read_json(STAGE / 'GALLERY.json')
+    for item in gallery:
+        item.pop('source_path', None)
     assert isinstance(gallery, list) and len(gallery) == 10
     ids = [v['id'] for v in gallery]
     assert len(set(ids)) == len(ids)
@@ -134,6 +136,8 @@ def main():
     for current_id in ids:
         archived.pop(current_id, None)
     selection['archived_videos'] = list(archived.values())
+    for item in archived.values():
+        item.pop('source_path', None)
     selection['videos'] = gallery
     mutable = {'intro', 'videos', 'archived_videos'}
     assert {k: v for k, v in selection.items() if k not in mutable} == {
@@ -230,7 +234,7 @@ def main():
         'archived_gallery_count': len(archived),
         'previous_gallery_links_preserved': True,
         'gallery_metadata_sha256': sha(STAGE / 'GALLERY.json'),
-        'visual_edit_metadata_path': str(args.intro_json),
+        'visual_edit_metadata_path': Path(args.intro_json).name,
         'visual_edit_metadata_sha256': sha(args.intro_json),
     }
     receipt_path.write_bytes(json_bytes(receipt))

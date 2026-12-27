@@ -7,13 +7,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 10648,
-      "sha256": "3245773d009f57807223c1f36682d4407fb72e758f816b1b31039ddc9afeacbe"
+      "bytes": 15728,
+      "sha256": "b36e9ddd6b30c80a7f27cdb40c64f619b8233d97e561c88c5218edca18a5f0be"
     },
     {
       "path": "WEBSITE.md",
-      "bytes": 2633,
-      "sha256": "02a7d17f0576e69b58f532813ed790ca61779fba783d162f5724148383eb6985"
+      "bytes": 2928,
+      "sha256": "ea41782c88c24e337dcf7f032c010f9678ee1aa324f6639af4b509ae393dcf25"
     },
     {
       "path": "docs/.nojekyll",
@@ -77,8 +77,8 @@
     },
     {
       "path": "docs/assets/data/media-selection.json",
-      "bytes": 51170,
-      "sha256": "d379d00fd3b4160958ea534da047db040a9618d655d460448037562def7db1f6"
+      "bytes": 48312,
+      "sha256": "8abb5c60f8fcc94b1a6b8ebf5a815db8554d0ba6afebd87268466e08c889572b"
     },
     {
       "path": "docs/assets/data/piano-music.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "docs/assets/data/site-data.json",
-      "bytes": 41280,
-      "sha256": "2d774e8a1089ce8dce69752d5dce87df526e096d488b4cefcf08d84004b4401a"
+      "bytes": 39786,
+      "sha256": "ab78f816ca81a018d7261db7b31fbeb88b139b13dfe2ce0ffe49f0e10075c393"
     },
     {
       "path": "docs/assets/drivetto.bib",
@@ -667,8 +667,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 24715,
-      "sha256": "92259f6aaa6580479b431d567f92378cdd27a5e12fa318023122f150d67f8cbb"
+      "bytes": 25198,
+      "sha256": "60b5c3f225ba956a2c7bacd7a86db23ddb201ad366ccf90dd6c5f39d3b165a7a"
     },
     {
       "path": "docs/method-animation.html",
@@ -687,33 +687,33 @@
     },
     {
       "path": "docs/styles.css",
-      "bytes": 30573,
-      "sha256": "9f9a0ecc22c633a9e342e0d5ff145615296e0ae763f5e436b7f46cae192e0a29"
+      "bytes": 31677,
+      "sha256": "367b05085341a6b566cfe739bba7fd562b8799ab5db26831ed805889a1b23268"
     },
     {
       "path": "tools/assemble_continuous_method.py",
-      "bytes": 5154,
-      "sha256": "3a1483d0e2ac8b1ffdc636fc99e3ad1851d09c4e35e3828c605571a2214a305c"
+      "bytes": 5152,
+      "sha256": "1eaf4e114abbadb3e438f9a5724093c8c8e95926929802349f1ea47deecd574c"
     },
     {
       "path": "tools/assemble_svg_method.py",
-      "bytes": 4811,
-      "sha256": "49328d7a4d3fd9f5816d9519b09298f802b1b2172126425bf52945a715fe1740"
+      "bytes": 4809,
+      "sha256": "e255fe87870a523f995fbae51029bc1bd106f9d6f203abed2bb4289c89a3d8ae"
     },
     {
       "path": "tools/assemble_svg_traffic.py",
-      "bytes": 6893,
-      "sha256": "014be12cc2cf699b3cbb1682368a3f2bf77cfa04981d361e337f388d6b8db87f"
+      "bytes": 6891,
+      "sha256": "2609f2d3e7883bb8fed81b42e4c22016a3239de30dac7aaee3e43242746623fd"
     },
     {
       "path": "tools/assemble_two_planner_visuals.py",
-      "bytes": 5225,
-      "sha256": "5d00305f411823c37755e8507e8ac532812ff5301021f6c3ebac982721705707"
+      "bytes": 5223,
+      "sha256": "ea7d13806e34df324b053ed6b548a015d75ba453b38306ccc8c3a55cc0624399"
     },
     {
       "path": "tools/extend_recut_high_scores.py",
-      "bytes": 6932,
-      "sha256": "71dcc87f9c9f54b034c45c98a298934ce92fcf11c3d74fd2538884a1acdb09df"
+      "bytes": 6930,
+      "sha256": "2d3f2a794dc5fb78008a35d76e226b1f00f3cc9c27450ab2bfb3bf8e0f31480a"
     },
     {
       "path": "tools/generate_leisure_piano.py",
@@ -727,13 +727,13 @@
     },
     {
       "path": "tools/mux_piano_intro.py",
-      "bytes": 2381,
-      "sha256": "dd0974d7f64ed76cd65ff96567ad927dbbfbb99f437a9f341b2532765ef10a9c"
+      "bytes": 2379,
+      "sha256": "8bd8a17c0eb095d5502a6c5f376631d03e1fa0ad7fe47b2202d1f492832af283"
     },
     {
       "path": "tools/polish_recut_chapters.py",
-      "bytes": 2961,
-      "sha256": "5d3ea7201f14cdfef5d65177b5ee944c732dcbf9166a8728715574349e455340"
+      "bytes": 2959,
+      "sha256": "752fc6955b9facbe7db8fdc9b26f0ce53a3155e879ec8fbac07d710211a70e22"
     },
     {
       "path": "tools/prepare_svg_traffic.py",
@@ -742,33 +742,33 @@
     },
     {
       "path": "tools/publish_continuous_method.py",
-      "bytes": 9746,
-      "sha256": "1a8bcdc9e40365a5be31e1c120077255345e8d7d48f1ed5633aeae927b8ce8cd"
+      "bytes": 9744,
+      "sha256": "add9f40c618de9bd61cfe59a8f0f293703ac2d27286ec74bd689891803d216a0"
     },
     {
       "path": "tools/publish_piano_intro.py",
-      "bytes": 11929,
-      "sha256": "e8c82f34ffc53ef82e26877013b10fba4383a5ead7273ab49b0d5bcd19e3363d"
+      "bytes": 11827,
+      "sha256": "6d9f1928069c9810ab2a0c59ff7cd32b6c385c2b3fe1c7f948fcd2a7c0163d57"
     },
     {
       "path": "tools/publish_recut_gallery.py",
-      "bytes": 16183,
-      "sha256": "42d49dc602331bfe15725a8a19004ba17875c054598fabe2f9810cbbec132419"
+      "bytes": 16317,
+      "sha256": "822426a56d2e922659cb08e82d45da5eadadf5983bbadd79dc6f6c8c2e45539b"
     },
     {
       "path": "tools/publish_svg_method.py",
-      "bytes": 5506,
-      "sha256": "87a2f3a871d68c87f822193b7f28cf952d32ee652952b118d68c4628558dc4d4"
+      "bytes": 5504,
+      "sha256": "572468e0f149d2300aba9f50f66a158703ccd5c02d764912d503eba6d1f991cf"
     },
     {
       "path": "tools/publish_svg_traffic.py",
-      "bytes": 5471,
-      "sha256": "5d561b7349c0b5997bd6215fda9b2683157575fe1a46d1f957fede099881e6ec"
+      "bytes": 5469,
+      "sha256": "9084a9524c255bd496f6c7dc1e8d443e332034a186ced3ef12588d9b665376c6"
     },
     {
       "path": "tools/publish_two_planner_visuals.py",
-      "bytes": 5071,
-      "sha256": "2de113bed9f0be0a128560c99e4f00f05eadd6c2f0662655ffea21659efc4f8d"
+      "bytes": 5069,
+      "sha256": "d9ba762552ee3d7b4d397aec49ac0f80009a9b6ca3503c8e314ca374a044342c"
     },
     {
       "path": "tools/render_continuous_method.py",
@@ -782,23 +782,23 @@
     },
     {
       "path": "tools/render_piano_hard_edit.py",
-      "bytes": 6796,
-      "sha256": "44a69214594c078ba939e36f44dbb4497197504b6d1afe32db152ffdb75a804c"
+      "bytes": 6747,
+      "sha256": "862b5024e130211ffd3b9384f35afb30a2c75a6e3001f703cebfb1df3aa945a4"
     },
     {
       "path": "tools/render_recut_20261030.py",
-      "bytes": 12969,
-      "sha256": "13a9142df32e39e4705a99fe459349a4be4faac5b72cf8dce331f7d5bbbaa741"
+      "bytes": 12912,
+      "sha256": "787ffa777f47d139761d38524fd2bc4f96648870cc0c0d773d198d4ed2810e2f"
     },
     {
       "path": "tools/render_svg_method.cjs",
-      "bytes": 3190,
-      "sha256": "f06b49bdf3e3b2c8e29cca7dab13b33cbaf65c630475e7aca5f673d5c6327e96"
+      "bytes": 3064,
+      "sha256": "f7772170ee97c18ade84a8ae4502266519319205c4bdc38a6777298a7e2811b9"
     },
     {
       "path": "tools/render_svg_traffic.cjs",
-      "bytes": 3263,
-      "sha256": "f41f992a7bdf085f642937075b4593a54c79fbdbdd21cb105216ad0e34c960d3"
+      "bytes": 3106,
+      "sha256": "7f50231b36913442e32d772d57bf00b07cbddb59b17d8afb0f6a52eafba0ea98"
     },
     {
       "path": "tools/serve_site.py",

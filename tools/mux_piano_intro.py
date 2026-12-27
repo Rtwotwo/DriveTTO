@@ -1,7 +1,7 @@
 """Mix the relaxed acoustic piano score and verify the revised film."""
 from pathlib import Path
 import subprocess,json,hashlib,re
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.site-staging-20261030-piano-v1'
+R=Path(__file__).resolve().parents[1];S=R/'.site-staging-20261030-piano-v1'
 old=R/'docs/assets/videos/drivetto-introduction-five-minute-20261030.mp4'
 visual=S/'edit/silent.mp4';dest=R/'docs/assets/videos/drivetto-introduction-piano-20261030.mp4'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

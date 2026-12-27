@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,subprocess,sys,concurrent.futures
 from PIL import Image,ImageDraw,ImageFont
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.site-staging-20261030-recut-v1';E=S/'five-minute';E.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];S=R/'.site-staging-20261030-recut-v1';E=S/'five-minute';E.mkdir(exist_ok=True)
 V=S/'assets/videos';I=S/'assets/images'
 old=json.loads((S/'INTRO.json').read_text());review=json.loads((S/'review-expanded/candidates.json').read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()

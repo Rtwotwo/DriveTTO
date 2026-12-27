@@ -1,0 +1,20 @@
+{
+  "chainflow_checkpoint": "4fe5f3a764e29c9ee8e42d95246edad3fce8cc2f1ec60360669eed5f6c0edac4",
+  "drivor_checkpoint": "e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3",
+  "backbone_checkpoint": "dca70548ecd7b03ffba6172c4db403014511b5ee6073f9fca72ba9e6e602a25d",
+  "vlm_checkpoint": {
+    "added_tokens.json": "f2008ed2a42163fdfe6e1942bf8d1e901bb877384c5ad740a8ab7f31f857e91e",
+    "config.json": "6c7249180e5312db63e2279d06232a920f077157d56491bb59de319ed37c8656",
+    "configuration_intern_vit.py": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8",
+    "configuration_internvl_chat.py": "6524e6deae6c318543d1022a599f011120f5a970eaa25f1118e7f5d0e346710c",
+    "conversation.py": "b1b9f280e9cb9211e519e2b8071002b57cc742aadb2f49b05fa674ee3c7d83ee",
+    "generation_config.json": "69d76e6b0a3b31f0de871f8f5b968957e0532fd9b17214aabf151da4bdbe1804",
+    "merges.txt": "455e0caaa06abffc663e9282dfe71dde07fd1991eaf24146bf08793c4dba4497",
+    "model.safetensors": "79fb39297e322cd2d3dc68d4f23b86ff85806b336a4d5d0ed5db9b66e4034a3c",
+    "modeling_intern_vit.py": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b",
+    "modeling_internvl_chat.py": "5d8f26ccfeb8434c0bcc295050725add4b2f2b0ffb4d1ab550c877a648386597",
+    "special_tokens_map.json": "1f6bc2d8338493b8e0ad8da35655b592c0bc6d41e1deae60f3c57f21599045f2",
+    "tokenizer_config.json": "23c362651f75758f131d4798dd8fe3afe2c376063f5c514c5df46c20919db82c",
+    "vocab.json": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+  }
+}

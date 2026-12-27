@@ -63,13 +63,15 @@ def replace_once(text, old, new, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("/data/xinyao/release/DriveTTO"))
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--stage", type=Path)
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     stage = (args.stage or root / ".site-staging-20261030-recut-v1").resolve(strict=True)
     docs = (root / "docs").resolve(strict=True)
     gallery = read(stage / "GALLERY.json")
+    for item in gallery:
+        item.pop('source_path', None)
     intro = read(stage / "INTRO.json")
     if not isinstance(gallery, list) or not gallery:
         raise ValueError("GALLERY.json must be a nonempty list")
@@ -151,6 +153,8 @@ def main():
     for current_id in ids:
         archived.pop(current_id, None)
     selection["archived_videos"] = list(archived.values())
+    for item in archived.values():
+        item.pop('source_path', None)
     selection["videos"] = gallery
     selection["intro"] = dict(intro)
     selection["selection"] = (

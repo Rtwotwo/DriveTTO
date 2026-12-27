@@ -1,0 +1,24 @@
+iterations: 5
+samples: 64
+elites: 8
+dt: 0.5
+knots: 4
+shooting_iterations: 6
+shooting_ridge: 0.02
+finite_difference: 0.01
+max_step: 1.0
+coefficient_limit: 3.0
+initial_std_scale: 0.5
+initial_goal_floor:
+- 1.0
+- 0.5
+- 0.5
+- 0.05
+goal_std_floor:
+- 0.25
+- 0.15
+- 0.2
+- 0.02
+control_scale_floor:
+- 0.1
+- 0.025

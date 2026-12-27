@@ -27,9 +27,13 @@ The five headline values and other-method comparison tables are transcribed from
 
 The tables include all five PDMS components, all nine EPDMS components (separate S1/S2 rows for NAVHARD), and Easy/Medium/Hard/Extreme RC and HD-Score. HUGSIM overall averages cover all scenarios and are not calculated as the unweighted mean of the displayed difficulty averages. Component values are also included in the results CSV.
 
-Website source is deployed at `/data/xinyao/release/DriveTTO`. The local preview server binds only to loopback; use SSH forwarding to preview it remotely. The GitHub Pages workflow is the public deployment route.
+GitHub Pages publishes the contents of `docs/`. Preview the site locally using the server command above.
 
 NAVTEST full-strategy, NAVHARD full57, HUGSIM command-v4, and R7 endpoint_post transfer are separate experimental settings. Their labels and interpretation notes must remain attached to their results.
 
 
 The active introduction is 6:36 (2026-10-31). Its 2:48 method segment is a continuous NAV1 Full schematic linking endpoint utility feedback, two-planner refinement, matched-time fusion and vehicle-footprint close-ups. The selected HUGSIM and NAVSIM examples, their scores, and the qualitative image layouts are unchanged. Earlier media remain at their original URLs.
+
+## Media preparation
+
+The published videos and posters are self-contained. The historical editing tools use local staging files from the original production process. For HUGSIM recuts, set `DRIVETTO_HUGSIM_RESULTS` to the results directory containing `full_results.csv`. The SVG renderers use local Node.js, Sharp, and FFmpeg. Their default output directories match the corresponding assembly scripts.

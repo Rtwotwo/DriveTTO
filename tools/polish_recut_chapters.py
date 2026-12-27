@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, subprocess, hashlib
 from PIL import Image, ImageDraw, ImageFont
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.site-staging-20261030-recut-v1';E=S/'edit'
+R=Path(__file__).resolve().parents[1];S=R/'.site-staging-20261030-recut-v1';E=S/'edit'
 def run(args):subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*map(str,args)],check=True)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 intro=json.loads((S/'INTRO.json').read_text());chapters=intro['chapters']

@@ -1,7 +1,7 @@
 """Replace only this task's unpublished short-cut bindings with the requested long cut."""
 from pathlib import Path
 import json,hashlib,shutil,subprocess,sys
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.site-staging-20261030-recut-v1'
+R=Path(__file__).resolve().parents[1];S=R/'.site-staging-20261030-recut-v1'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 p=S/'PUBLICATION_PREPARED.json';receipt=json.loads(p.read_text());intro=json.loads((S/'INTRO.json').read_text())
 assert intro['duration_seconds']==300 and sha(S/intro['src'])==intro['sha256']

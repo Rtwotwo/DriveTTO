@@ -3,7 +3,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import hashlib,json,shutil,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
-R=Path('/data/xinyao/release/DriveTTO')
+R=Path(__file__).resolve().parents[1]
 S=R/'.method-planners-20261031-v2'
 PREV=R/'.method-continuous-20261031-v1'
 OLD=R/'docs/assets/videos/drivetto-introduction-continuous-20261031.mp4'

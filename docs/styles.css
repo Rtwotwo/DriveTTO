@@ -49,3 +49,32 @@
 .citation-block { margin-top: 44px; scroll-margin-top: 85px; }
 .citation-block h2 { margin-bottom: 8px; }
 .citation-block pre { margin-top: 15px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: #f4f7f6; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; font-size: 13px; line-height: 1.6; }
+
+/* Code release, above the paper teaser. */
+.hero .hero-actions { margin-bottom: 22px; }
+.release-news {
+  margin: 0 auto 24px;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 12px 18px;
+  background: var(--teal-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  scroll-margin-top: 86px;
+}
+.release-date { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark); }
+.release-date strong { font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; }
+.release-date time { font-variant-numeric: tabular-nums; font-size: 13px; }
+.release-news p { margin: 0; color: var(--ink); }
+.release-news a { display: inline-block; margin-inline-start: 10px; color: var(--teal-dark); font-weight: 650; }
+.release-news a:hover, .release-news a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .release-news { padding: 12px; gap: 3px; font-size: 13px; }
+  .release-news a { margin: 2px 5px; }
+}

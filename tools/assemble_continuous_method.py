@@ -2,7 +2,7 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import hashlib,json,subprocess,sys
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.method-continuous-20261031-v1'
+R=Path(__file__).resolve().parents[1];S=R/'.method-continuous-20261031-v1'
 OLD=R/'docs/assets/videos/drivetto-introduction-piano-20261030.mp4'
 ANON=R/'.submission-staging-20261030-v1/01_DriveTTO_Introduction.mp4'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()

@@ -5,16 +5,21 @@
   <a href="https://rtwotwo.github.io/DriveTTO/"><img src="docs/assets/badges/project-page.svg" alt="Project page" height="20"></a>
   <a href="https://github.com/Rtwotwo/DriveTTO"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&amp;logoColor=white" alt="GitHub repository" height="20"></a>
   <a href="https://rtwotwo.github.io/DriveTTO/#videos"><img src="docs/assets/badges/video.svg" alt="Video demos" height="20"></a>
+  <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/Setup-Install-007B79?logo=python&amp;logoColor=white" alt="Installation" height="20"></a>
+  <a href="docs/REPRODUCE.md"><img src="https://img.shields.io/badge/Evaluation-NAVSIM-555DA4" alt="Reproduce experiments" height="20"></a>
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="Apache 2.0 license" height="20"></a>
 </p>
 
 <p align="center"><span>Xinyao Rao<sup>1</sup></span> &nbsp; <span>Zecheng Tang<sup>2</sup></span> &nbsp; <span>Zheyuan Lai<sup>3</sup></span> &nbsp; <span>Liuxuan Sun<sup>1</sup></span> &nbsp; <span>Minjun Yu<sup>3</sup></span> &nbsp; <span>Xun Cao<sup>1</sup></span> &nbsp; <span>Wei Li<sup>1,3,*</sup></span></p>
-<p align="center"><span><sup>1</sup>Nanjing University</span> &nbsp; <span><sup>2</sup>Peking University</span> &nbsp; <span><sup>3</sup>EABOT.AI</span><br><sub><sup>*</sup>Corresponding author &nbsp; · &nbsp; <a href="mailto:yoloredal@gmail.com">yoloredal@gmail.com</a></sub></p>
+<p align="center"><span><sup>1</sup>Nanjing University</span> &nbsp; <span><sup>2</sup>Peking University</span> &nbsp; <span><sup>3</sup>EABOT.AI</span><br><sub><sup>*</sup>Corresponding author</sub></p>
 
-DriveTTO improves driving trajectories at inference time with the planning models held fixed. It searches near native proposals and uses frozen scorers to decide whether a refinement should replace the current plan.
+<p align="center"><a href="#start-here">Start here</a> · <a href="#quick-inference">Quick inference</a> · <a href="#experiment-profiles">Profiles</a> · <a href="docs/TRANSFER.md">DriveTTO-S</a> · <a href="docs/HUGSIM.md">HUGSIM</a> · <a href="#citation">Citation</a></p>
+
+A narrow gap in traffic can leave only a small set of feasible trajectories. A learned scorer can also rank a poor plan above a better candidate. **DriveTTO** addresses both problems at test time. It searches near a planner's own proposals and checks each refinement against the current plan while keeping model weights frozen.
 
 ## News
 
+- **2026.12.27** — We released the [DriveTTO code](navsim/agents/) for NAVSIM, [DriveTTO-S](docs/TRANSFER.md) for six planners and the [HUGSIM adapter](docs/HUGSIM.md). Try [single-scene inference](#quick-inference) or follow the [reproduction guide](docs/REPRODUCE.md). The [required checkpoints and datasets](docs/DATA_PREPARATION.md) are separate from the code.
 - **2026.11.24** — The [DriveTTO paper](https://arxiv.org/abs/2611.29205) is available on arXiv. Read the [PDF](https://arxiv.org/pdf/2611.29205) or copy the [BibTeX citation](#citation).
 - **2026.10.22** — The [project page](https://rtwotwo.github.io/DriveTTO/) and [driving demonstrations](https://rtwotwo.github.io/DriveTTO/#videos) are available.
 
@@ -37,6 +42,70 @@ Each benchmark uses its reported configuration. DriveTTO-S, the single-scorer va
 <p align="center"><a href="docs/assets/images/paper-overview.png"><img src="docs/assets/images/paper-overview.png" width="100%" alt="DriveTTO endpoint search, proposal and control refinement branches, and temporal fusion"></a></p>
 
 A frozen scorer evaluates completed paths and guides resampling around the endpoints they reach. From a shared reference, one branch refines planner proposals while the other perturbs vehicle controls. DriveTTO blends poses at matching times and accepts a branch or fused plan when both scorers predict an improvement over the retained plan. [Watch the method animation.](https://rtwotwo.github.io/DriveTTO/player.html?v=algorithm)
+
+## Start here
+
+1. [Set up the environment](docs/INSTALL.md) and check the CPU tests.
+2. [Prepare the data and frozen models](docs/DATA_PREPARATION.md). Use the weight checker to identify incompatible checkpoints.
+3. [Run the NAVSIM experiments](docs/REPRODUCE.md), [transfer to a native planner](docs/TRANSFER.md) or [connect the online HUGSIM planner](docs/HUGSIM.md).
+
+## Quick inference
+
+To try DriveTTO-S without downloading any assets, run the six synthetic planner examples. These check the search and selection code with a small deterministic scorer.
+
+~~~bash
+source scripts/environment.sh
+python scripts/transfer/smoke.py
+~~~
+
+For a real scene, start with the single-scorer DrivoR example. It needs the Navtest logs and sensor blobs, the NAVSIM v1 DrivoR checkpoint and the DINOv2 backbone.
+
+~~~bash
+python scripts/transfer/navtest_drivor.py --limit 1 --output outputs/drivetto_s.pkl
+python -m drivetto.evaluate_pdms --submission outputs/drivetto_s.pkl \
+  --allow-subset --output outputs/drivetto_s.csv
+~~~
+
+For the dual-scorer benchmark, prepare the exact ChainFlow Stage 3 checkpoint and cached Navtest VLM features first.
+
+~~~bash
+python -m drivetto.check_weights --profile navtest_pdms
+python -m drivetto.predict --profile navtest_pdms --limit 1 --output outputs/drivetto.pkl
+~~~
+
+## Experiment profiles
+
+| Profile | Search and selection | Configuration |
+| --- | --- | --- |
+| [Navtest PDMS](navsim/agents/drivetto_navtest_pdms/) | Endpoint resampling, proposal and control refinement, temporal fusion | [`navtest_pdms`](navsim/planning/script/config/common/agent/drivetto_navtest_pdms.yaml) |
+| [Navtest EPDMS](navsim/agents/drivetto_navtest_epdms/) | Tracking corrections that preserve the terminal pose | [`navtest_epdms`](navsim/planning/script/config/common/agent/drivetto_navtest_epdms.yaml) |
+| [Navhard EPDMS](navsim/agents/drivetto_navhard_epdms/) | Shooting, sequential refinement and fixed-XY control residuals | [`navhard_epdms`](navsim/planning/script/config/common/agent/drivetto_navhard_epdms.yaml) |
+| [DriveTTO-S](navsim/agents/drivetto_s/) | One frozen scorer and the native bank of each of six planners | [Transfer guide](docs/TRANSFER.md) |
+| [HUGSIM](navsim/agents/drivetto_hugsim/) | Online replanning with observed commands and shared search operators | [Adapter](navsim/planning/script/config/common/agent/drivetto_hugsim.yaml) |
+
+## Evaluation and analysis
+
+The [reproduction guide](docs/REPRODUCE.md) separates prediction from simulator evaluation. The paper reports **95.54 PDMS** for the benchmark configuration and **95.51 PDMS** for the three-seed Full study. The [recovery analysis](scripts/analysis/recovery.py) counts both recovered and newly introduced failures. The [validation notes](docs/VALIDATION.md) describe which paths have been tested.
+
+## Repository layout
+
+~~~text
+drivetto/                        Prediction, VLM caching and evaluation commands
+navsim/
+  agents/
+    drivetto/                    Shared endpoint search and ChainFlow model
+    drivetto_navtest_pdms/       Dual-scorer search and temporal fusion
+    drivetto_navtest_epdms/      Tracking-aware selection
+    drivetto_navhard_epdms/      Two-stage planning
+    drivetto_s/                  Six native planner adapters
+    drivetto_hugsim/             Online simulator interface
+  planning/script/config/        Hydra agent profiles and benchmark filters
+  evaluate/                      PDMS and EPDMS evaluation
+  v2/                            NAVSIM v2 data and simulation utilities
+scripts/                         Environment, transfer, HUGSIM and recovery analysis
+tests/                           CPU regression checks
+docs/                            Guides, project page and driving demonstrations
+~~~
 
 ## Driving demonstrations
 
@@ -99,4 +168,8 @@ A frozen scorer evaluates completed paths and guides resampling around the endpo
 
 ## Acknowledgements
 
-We thank the authors of [ToAD](https://github.com/valeoai/TOAD) for demonstrating that DrivoR's scorer can be used as a reward to search for better trajectories at test time, [DrivoR](https://github.com/valeoai/DrivoR) for the end-to-end driving model by driving on registers, our own [ChainFlow](https://github.com/Rtwotwo/ChainFlow) planning and evaluation pipeline built on NAVSIM, and the [GETok-DSR-NAVSIM-v1](https://huggingface.co/minfishmovemountain/GETok-DSR-NAVSIM-v1) driving model weights and resources, all of which supported this project.
+We build on [NAVSIM](https://github.com/autonomousvision/navsim) and the [nuPlan devkit](https://github.com/motional/nuplan-devkit) for data and evaluation. [ChainFlow](https://github.com/Rtwotwo/ChainFlow) and [DrivoR](https://github.com/valeoai/DrivoR) provide the frozen planning models. The Navhard shooting implementation adapts [ToAD](https://github.com/valeoai/TOAD). We also acknowledge the [GETok-DSR-NAVSIM-v1 resources](https://huggingface.co/minfishmovemountain/GETok-DSR-NAVSIM-v1) and the ZTRS, GTRS, Hydra-MDP, iPad and RAP-DINO teams. [HUGSIM](https://github.com/PJLab-ADG/HUGSIM) provides the closed-loop simulator.
+
+## License and validation
+
+See the repository [license](LICENSE), [third-party notices](THIRD_PARTY.md) and [validation notes](docs/VALIDATION.md). The benchmark figures above are paper results. Reproduction depends on the matching pretrained models, scene data and evaluation protocols.

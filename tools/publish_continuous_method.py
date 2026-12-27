@@ -1,7 +1,7 @@
 """Prepare the reviewed continuous-animation release; commit is a separate step."""
 from pathlib import Path
 import copy,hashlib,json,shutil,subprocess
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.method-continuous-20261031-v1'
+R=Path(__file__).resolve().parents[1];S=R/'.method-continuous-20261031-v1'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text())
 def jb(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()

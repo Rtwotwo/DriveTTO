@@ -1,7 +1,7 @@
 """Prepare two-planner labels and detailed street actors for the existing website."""
 from pathlib import Path
 import copy,hashlib,json,shutil,subprocess
-R=Path('/data/xinyao/release/DriveTTO');S=R/'.method-planners-20261031-v2'
+R=Path(__file__).resolve().parents[1];S=R/'.method-planners-20261031-v2'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text())
 def jb(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()

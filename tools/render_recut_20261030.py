@@ -1,12 +1,13 @@
 """Re-edit existing media, retaining real playback speed and experiment scores."""
+import os
 from pathlib import Path
 import json, csv, hashlib, subprocess, concurrent.futures, sys
 from PIL import Image, ImageDraw, ImageFont
 
-REPO=Path('/data/xinyao/release/DriveTTO')
+REPO=Path(__file__).resolve().parents[1]
 STAGE=REPO/'.site-staging-20261030-recut-v1'
 MEDIA=REPO/'docs/assets/videos'
-HUG=Path('/data/xinyao/hugsim_workspace/out/drivetto_command_v4_345_30300_20261001/full')
+HUG=Path(os.environ['DRIVETTO_HUGSIM_RESULTS'])
 VIDEO=STAGE/'assets/videos'; IMAGE=STAGE/'assets/images'; EDIT=STAGE/'edit'
 for p in [VIDEO,IMAGE,EDIT]:p.mkdir(parents=True,exist_ok=True)
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -63,7 +64,7 @@ def gallery(i):
  'duration':duration,'src':f'assets/videos/{dest.name}','poster':f'assets/images/{poster.name}',
  'title':title,'description':description+' Complete six-camera rollout at original speed; scores refer to the complete episode.',
  'source_sha256':sha(src),'web_sha256':sha(dest),'web_bytes':dest.stat().st_size,'poster_sha256':sha(poster),
- 'source_path':str(src),'source_fps':4,'review_id':i,'stop_frames':int(r['stop_frames']),'low_frames':int(r['low_frames']),
+ 'source_fps':4,'review_id':i,'stop_frames':int(r['stop_frames']),'low_frames':int(r['low_frames']),
  'nc_all_recorded_details_one':True,'playback_speed':1.0}
  print('GALLERY',i,dest.name,flush=True);return item
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:items=list(ex.map(gallery,selected))

@@ -1,10 +1,11 @@
 """Re-cut the five-minute introduction around eight hard/extreme rollouts."""
+import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import csv,json,hashlib,subprocess
 from PIL import Image,ImageDraw,ImageFont
 
-R=Path('/data/xinyao/release/DriveTTO')
+R=Path(__file__).resolve().parents[1]
 S=R/'.site-staging-20261030-piano-v1';E=S/'edit';E.mkdir(exist_ok=True)
 OLD=R/'.site-staging-20261030-recut-v1'
 names={'pandaset':'PandaSet','nuscenes':'nuScenes','waymo':'Waymo'}
@@ -24,7 +25,7 @@ assert len(selected)==10 and sum(x['difficulty']=='easy' for x in selected)==2
 assert sum(x['duration'] for x in selected)==173
 old=json.loads((R/'docs/assets/data/intro-edit.json').read_text())
 existing={x['id']:x for x in json.loads((R/'docs/assets/data/media-selection.json').read_text())['videos']}
-rows=list(csv.DictReader(Path('/data/xinyao/hugsim_workspace/out/drivetto_command_v4_345_30300_20261001/full/full_results.csv').open()))
+rows=list(csv.DictReader((Path(os.environ['DRIVETTO_HUGSIM_RESULTS']) / 'full_results.csv').open()))
 
 def render_episode(pair):
  i,x=pair;src=Path(x['source']);assert sha(src)==x['source_sha256']
@@ -52,7 +53,7 @@ def render_episode(pair):
   assert not video.exists() and not poster.exists()
   enc(['-i',src,'-vf','scale=1600:600:flags=lanczos'],video,4)
   run(['-ss',x['duration']*.35,'-i',src,'-frames:v',1,'-vf','crop=800:450:800:0','-q:v',2,'-threads',1,poster])
-  item=dict(id=ident,dataset=names[x['dataset']],scene=x['scene'],difficulty=x['difficulty'],mode=x['mode'],rc=x['rc'],hd=x['hd'],pdms=float(row['pdms'])*100,frames=int(row['frames']),duration=x['duration'],src='assets/videos/'+video.name,poster='assets/images/'+poster.name,title=x['title'],description=x['context']+' Complete six-camera rollout at original speed; scores refer to the complete episode.',source_sha256=x['source_sha256'],web_sha256=sha(video),web_bytes=video.stat().st_size,poster_sha256=sha(poster),source_path=str(src),source_fps=4,stop_frames=int(row['stop_frames']),low_frames=int(row['low_frames']),nc_all_recorded_details_one=True,playback_speed=1.0)
+  item=dict(id=ident,dataset=names[x['dataset']],scene=x['scene'],difficulty=x['difficulty'],mode=x['mode'],rc=x['rc'],hd=x['hd'],pdms=float(row['pdms'])*100,frames=int(row['frames']),duration=x['duration'],src='assets/videos/'+video.name,poster='assets/images/'+poster.name,title=x['title'],description=x['context']+' Complete six-camera rollout at original speed; scores refer to the complete episode.',source_sha256=x['source_sha256'],web_sha256=sha(video),web_bytes=video.stat().st_size,poster_sha256=sha(poster),source_fps=4,stop_frames=int(row['stop_frames']),low_frames=int(row['low_frames']),nc_all_recorded_details_one=True,playback_speed=1.0)
  print('RENDERED',i+1,x['title'],flush=True)
  return chapter,item
 

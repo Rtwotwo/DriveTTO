@@ -1,7 +1,7 @@
 """Mux SVG-rendered method frames into the existing film; no drawing in Python."""
 from pathlib import Path
 import hashlib, json, subprocess
-R=Path('/data/xinyao/release/DriveTTO')
+R=Path(__file__).resolve().parents[1]
 S=R/'.method-svg-20261031-v1'
 OLD=R/'docs/assets/videos/drivetto-introduction-two-planners-20261031.mp4'
 P=R/'.method-planners-20261031-v2'
